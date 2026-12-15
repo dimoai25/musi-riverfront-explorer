@@ -1,0 +1,37 @@
+{
+ "_note": "Newest first. To add an update, insert an object at the start of entries and set updated to the day you checked. Each entry needs date (for example 14 Dec 2026), note, source (https URL) and label. No builder or contractor names, and no completion dates. Then rebuild the page: python3 -I tools/build_v2_page.py app data/data.json /tmp/artifact.html site/index.html https://dimoai25.github.io/musi-riverfront-explorer/",
+ "intro": "News and official updates on the project, with sources. Checked weekly.",
+ "updated": "14 Dec 2026",
+ "entries": [
+  {
+   "date": "14 Dec 2026",
+   "note": "Technical bids for Zones 1A and 1B were opened, with 8 bids across the two zones. Price bids open after ADB's approval.",
+   "source": "https://musi.telangana.gov.in/Tenders.aspx",
+   "label": "MRDCL tenders"
+  },
+  {
+   "date": "17 Nov 2026",
+   "note": "The National Green Tribunal declined to stay the project's environment clearance. The case continues.",
+   "source": "https://www.thehindu.com/news/national/telangana/ngt-declines-to-stay-ec-given-to-musi-river-front-project/article71712952.ece",
+   "label": "The Hindu"
+  },
+  {
+   "date": "12 Oct 2026",
+   "note": "Construction tenders were issued for Zones 1A and 1B, and land acquisition in some Rajendranagar villages reached the award stage.",
+   "source": "https://www.deccanchronicle.com/southern-states/telangana/musi-riverfront-phase-i-land-acquisition-enters-award-enquiry-stage-in-rajendranagar-february-11-set-as-eligibility-cut-off-1995264",
+   "label": "Deccan Chronicle"
+  },
+  {
+   "date": "5 Aug 2026",
+   "note": "Phase 1 received its state environmental clearance.",
+   "source": "https://www.thehindu.com/news/national/telangana/musi-riverfront-development-project-gets-environmental-clearance/article71314202.ece",
+   "label": "The Hindu"
+  },
+  {
+   "date": "10 Jul 2026",
+   "note": "The state cleared ₹7,345 crore for Phase 1, planning a ₹4,500 crore ADB loan as part of it. ADB's formal approval is still pending.",
+   "source": "https://www.newindianexpress.com/states/telangana/2026/Jul/10/telangana-govt-clears-rs-7345-cr-for-first-phase-of-musi-riverfront-development-project",
+   "label": "New Indian Express"
+  }
+ ]
+}
