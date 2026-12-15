@@ -6,6 +6,7 @@
     <h1>Musi Riverfront: what the plan shows</h1>
   </div>
   <div class="topctl" id="topctl">
+    <button type="button" class="updatesbtn" id="updatesBtn" aria-haspopup="dialog" aria-controls="updates" aria-expanded="false">Latest updates</button>
     <div class="seg basebar" role="group" aria-label="Base map">
       <button type="button" id="b-plan" data-b="plan" aria-pressed="true">Survey map</button>
       <button type="button" id="b-sat" data-b="sat" aria-pressed="false">Satellite</button>
@@ -87,6 +88,16 @@
     </ul>
     <p class="aboutsmall"><button type="button" class="linkbtn" id="aboutDocs">See the tender documents I used</button></p>
     <p class="aboutsmall">This page counts anonymous visits and which stops people open, to see what is useful. No cookies, no names, no tracking across other sites.</p>
+  </div>
+</dialog>
+
+<dialog class="updates" id="updates" aria-labelledby="updatesTitle">
+  <div class="updatesin">
+    <div class="updateshead">
+      <h2 id="updatesTitle">Latest updates</h2>
+      <button type="button" class="updatesx" id="updatesClose" aria-label="Close">×</button>
+    </div>
+    <div class="updatesbody" id="updatesBody"></div>
   </div>
 </dialog>
 
@@ -475,6 +486,8 @@
   document.getElementById("prev").addEventListener("click", function () { go(current - 1, false, "prev"); });
   document.getElementById("next").addEventListener("click", function () { go(current + 1, false, "next"); });
   document.addEventListener("keydown", function (e) {
+    // the updates dialog sits on top; leave the map's keys alone until it closes
+    if (document.getElementById("updates").open) return;
     if (e.key === "Escape") { var L = document.getElementById("layers"); if (L.open) { L.open = false; L.querySelector("summary").focus(); return; } }
     if (e.target.closest && e.target.closest("input, textarea, #viewer, #swipeBtn")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { go(current + 1); e.preventDefault(); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { go(current - 1); e.preventDefault(); }
@@ -537,6 +550,69 @@
   document.getElementById("aboutClose").addEventListener("click", function () { about.close ? about.close() : about.removeAttribute("open"); });
   about.addEventListener("click", function (e) { if (e.target === about) about.close(); });
   document.getElementById("aboutDocs").addEventListener("click", function () { about.close ? about.close() : about.removeAttribute("open"); go(DOCS_I, false, "about"); if (isPhone()) setSheet("full"); });
+
+  // Latest updates: data/updates.json, newest first, inlined as D.UPDATES. Opens from the header; the map stays as it was.
+  function isoDate(s) {
+    var months = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+    var p = String(s || "").split(" ");
+    return p.length === 3 && months[p[1]] ? p[2] + "-" + months[p[1]] + "-" + ("0" + p[0]).slice(-2) : "";
+  }
+  function renderUpdates() {
+    var UPD = D && D.UPDATES, btn = document.getElementById("updatesBtn"), box = document.getElementById("updatesBody");
+    if (!UPD || !UPD.entries || !UPD.entries.length) { btn.hidden = true; return; }
+    var lead = el("div", "uplead");
+    lead.appendChild(el("p", "upintro", UPD.intro));
+    var meta = el("p", "upmeta");
+    meta.appendChild(document.createTextNode("Last updated "));
+    var stamp = el("time", null, UPD.updated);
+    var stampIso = isoDate(UPD.updated); if (stampIso) stamp.setAttribute("datetime", stampIso);
+    meta.appendChild(stamp);
+    lead.appendChild(meta);
+    box.appendChild(lead);
+    var list = el("ul", "uplist");
+    UPD.entries.forEach(function (item) {
+      if (!item || !item.date || !item.note || !item.source || !item.label) return;
+      var li = el("li", "update");
+      var time = el("time", null, item.date);
+      var idt = isoDate(item.date); if (idt) time.setAttribute("datetime", idt);
+      li.appendChild(time);
+      li.appendChild(el("p", null, item.note));
+      var src = el("p", "upsrc");
+      src.appendChild(document.createTextNode("Source: "));
+      var a = linkTo(item.label, item.source);
+      a.setAttribute("aria-label", item.label + ", opens in a new tab");
+      src.appendChild(a);
+      li.appendChild(src);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  }
+  renderUpdates();
+  var updates = document.getElementById("updates");
+  function placeUpdates() {
+    if (isPhone()) { updates.style.top = ""; updates.style.maxHeight = ""; return; }
+    var vh = window.innerHeight;
+    var under = Math.round(document.querySelector(".top").getBoundingClientRect().bottom) + 8;
+    // Use the full window when the list is long, and drop below the header when it fits there.
+    updates.style.top = "12px";
+    updates.style.maxHeight = (vh - 24) + "px";
+    var needed = updates.offsetHeight;
+    if (needed > 0 && needed + under + 12 <= vh) {
+      updates.style.top = under + "px";
+      updates.style.maxHeight = (vh - under - 12) + "px";
+    }
+  }
+  function setUpdatesOpen(on) { document.getElementById("updatesBtn").setAttribute("aria-expanded", String(on)); }
+  document.getElementById("updatesBtn").addEventListener("click", function () {
+    if (updates.showModal) { if (!updates.open) updates.showModal(); } else updates.setAttribute("open", "");
+    setUpdatesOpen(true);
+    placeUpdates();
+  });
+  window.addEventListener("resize", function () { if (updates.open) placeUpdates(); });
+  function closeUpdates() { if (updates.close) updates.close(); else updates.removeAttribute("open"); setUpdatesOpen(false); }
+  document.getElementById("updatesClose").addEventListener("click", closeUpdates);
+  updates.addEventListener("click", function (e) { if (e.target === updates) closeUpdates(); });
+  updates.addEventListener("close", function () { setUpdatesOpen(false); });
 
   var ALIAS = { feasibility: "overview" };
   function fromHash() {

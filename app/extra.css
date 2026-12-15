@@ -74,3 +74,41 @@
 @media (prefers-reduced-motion: reduce) { .layers .chev { transition: none; } }
 /* phones: keep the swipe labels clear of the mode badge */
 @media (max-width: 600px) { .swipe .lbl { top: calc(var(--dh, 36px) + 44px); } }
+
+/* Latest updates: a header button opens a dialog. The map, overlay and disclaimers stay put. */
+.updatesbtn { flex: none; border: 1px solid var(--river); background: var(--river-soft); color: var(--river); border-radius: 999px; padding: 7px 14px; min-height: 36px; font: 650 14px/1 var(--f-body); cursor: pointer; white-space: nowrap; }
+.updatesbtn:hover { border-color: var(--river); filter: brightness(.97); }
+.updatesbtn[aria-expanded="true"] { background: var(--river); color: var(--surface); }
+.updates { border: 0; padding: 0; border-radius: 14px; width: min(640px, calc(100vw - 32px)); max-width: calc(100vw - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.updates[open] { display: flex; flex-direction: column; overflow: hidden; position: fixed; top: 78px; bottom: auto; left: 50%; transform: translateX(-50%); margin: 0; max-height: calc(100dvh - 90px); }
+.updates::backdrop { background: rgba(8, 14, 16, .55); }
+.updatesin { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden; }
+.updateshead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.updates h2 { margin: 0; font: 750 20px/1.2 var(--f-display); }
+.updatesx { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: inherit; font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; flex: none; }
+.updatesbody { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 16px; display: grid; gap: 14px; align-content: start; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+.updatesbody::-webkit-scrollbar { width: 10px; }
+.updatesbody::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 8px; border: 2px solid var(--surface); }
+.uplead { display: grid; gap: 4px; }
+.upintro { margin: 0; font-size: 15px; line-height: 1.45; }
+.upmeta { margin: 0; font-size: 13px; color: var(--muted); }
+.upmeta time { font-weight: 600; color: var(--ink); }
+.uplist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.update { display: grid; gap: 6px; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.update time { font: 500 12px/1.3 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--river); }
+.update p { margin: 0; font-size: 15px; line-height: 1.45; }
+.upsrc { font-size: 14px; color: var(--muted); }
+.upsrc a { color: var(--river); font-weight: 600; }
+@media (max-width: 860px) {
+  .topctl { flex: none; }
+  .updatesbtn { padding: 6px 10px; font-size: 13px; min-height: 36px; }
+  .updates[open] { top: 0; left: 0; bottom: 0; transform: none; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .updatesin { height: 100%; max-height: none; }
+  .updateshead { padding-top: max(14px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .updatesbody { gap: 10px; padding-top: 12px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .uplist { gap: 8px; }
+  .update { padding: 10px 12px; }
+}
+@media (max-width: 389px) {
+  .updatesbtn { padding: 6px 8px; font-size: 12.5px; }
+}
