@@ -1,8 +1,14 @@
 {
  "_note": "Newest first. To add an update, insert an object at the start of entries and set updated to the day you checked. Each entry needs date (for example 14 Dec 2026), note, source (https URL) and label. No builder or contractor names, and no completion dates. Then rebuild the page: python3 -I tools/build_v2_page.py app data/data.json /tmp/artifact.html site/index.html https://dimoai25.github.io/musi-riverfront-explorer/",
  "intro": "News and official updates on the project, with sources. Checked weekly.",
- "updated": "14 Dec 2026",
+ "updated": "26 Dec 2026",
  "entries": [
+  {
+   "date": "21 Dec 2026",
+   "note": "The Centre confirmed AMRUT 2.0 approval for a ₹3,849.10 crore GHMC sewage-treatment project (972 MLD) to curb untreated sewage entering the Musi, with ₹645.02 crore in Central assistance. The details were given in a Rajya Sabha reply.",
+   "source": "https://www.hmtvlive.com/telugu-news/hyderabad/centre-approves-rs-3849-crore-musi-river-rejuvenation-sewage-project-in-hyderabad-228679",
+   "label": "HMTV Live (Telugu)"
+  },
   {
    "date": "14 Dec 2026",
    "note": "Technical bids for Zones 1A and 1B were opened, with 8 bids across the two zones. Price bids open after ADB's approval.",
